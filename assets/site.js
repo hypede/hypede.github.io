@@ -124,7 +124,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionOk && 'IntersectionObserver' in window) {
     const candidates = document.querySelectorAll(
-        '.section-head, .part, .how article, .step, .gallery figure, .wave-band, pre.tree, .chips li');
+        '.section-head, .part-text, .part .screen, .how article, .step, .gallery:not(.rail) .screen, .wave-band, pre.tree, .spec dl > div, .cta');
     const revealer = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -139,6 +139,34 @@ if (motionOk && 'IntersectionObserver' in window) {
     }
     document.documentElement.classList.add('motion');
 }
+
+// Лента скриншотов: кнопки «назад» и «вперёд»
+for (const rail of document.querySelectorAll('.gallery.rail')) {
+    const nav = document.createElement('div');
+    nav.className = 'rail-nav';
+    for (const [dir, label, en, ru] of [[-1, '←', 'Previous', 'Назад'], [1, '→', 'Next', 'Вперёд']]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.setAttribute('aria-label', lang === 'ru' ? ru : en);
+        b.addEventListener('click', () => rail.scrollBy({left: dir * rail.clientWidth * 0.8, behavior: motionOk ? 'smooth' : 'auto'}));
+        nav.append(b);
+    }
+    rail.after(nav);
+}
+
+// Полоска на полке: сколько страницы прочитано
+const shelf = document.querySelector('.shelf');
+let queued = false;
+addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+        queued = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        shelf?.style.setProperty('--read', max > 0 ? (scrollY / max).toFixed(4) : '0');
+    });
+}, {passive: true});
 
 // Current section on the shelf
 const links = new Map([...document.querySelectorAll('.shelf-apps a[href^="#"]')]
