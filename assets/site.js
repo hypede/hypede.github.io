@@ -124,7 +124,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionOk && 'IntersectionObserver' in window) {
     const candidates = document.querySelectorAll(
-        '.section-head, .part-text, .part .screen, .how article, .step, .gallery:not(.rail) .screen, .wave-band, pre.tree, .spec dl > div, .cta');
+        '.section-head, .part, .how article, .step, .gallery:not(.rail) figure, .wave-band, pre.tree, .chips li, .badges li');
     const revealer = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -154,19 +154,6 @@ for (const rail of document.querySelectorAll('.gallery.rail')) {
     }
     rail.after(nav);
 }
-
-// Полоска на полке: сколько страницы прочитано
-const shelf = document.querySelector('.shelf');
-let queued = false;
-addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-        queued = false;
-        const max = document.documentElement.scrollHeight - innerHeight;
-        shelf?.style.setProperty('--read', max > 0 ? (scrollY / max).toFixed(4) : '0');
-    });
-}, {passive: true});
 
 // Current section on the shelf
 const links = new Map([...document.querySelectorAll('.shelf-apps a[href^="#"]')]

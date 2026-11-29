@@ -37,7 +37,7 @@ TEMPLATE = """<!doctype html>
 <link rel="alternate" hreflang="{other_lang}" href="{other}{page}.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="{assets}site.css?v={v_site_css}">
 <link rel="stylesheet" href="{assets}wiki.css?v={v_wiki_css}">
 <script type="module" src="{assets}wiki.js?v={v_wiki_js}"></script>
