@@ -124,7 +124,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionOk && 'IntersectionObserver' in window) {
     const candidates = document.querySelectorAll(
-        '.section-head, .part, .how article, .step, .gallery figure, .wave-band, pre.tree, .chips li');
+        '.section-head, .part, .how article, .step, .gallery:not(.rail) figure, .wave-band, pre.tree, .chips li, .badges li');
     const revealer = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -138,6 +138,21 @@ if (motionOk && 'IntersectionObserver' in window) {
         revealer.observe(el);
     }
     document.documentElement.classList.add('motion');
+}
+
+// Лента скриншотов: кнопки «назад» и «вперёд»
+for (const rail of document.querySelectorAll('.gallery.rail')) {
+    const nav = document.createElement('div');
+    nav.className = 'rail-nav';
+    for (const [dir, label, en, ru] of [[-1, '←', 'Previous', 'Назад'], [1, '→', 'Next', 'Вперёд']]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.setAttribute('aria-label', lang === 'ru' ? ru : en);
+        b.addEventListener('click', () => rail.scrollBy({left: dir * rail.clientWidth * 0.8, behavior: motionOk ? 'smooth' : 'auto'}));
+        nav.append(b);
+    }
+    rail.after(nav);
 }
 
 // Current section on the shelf
