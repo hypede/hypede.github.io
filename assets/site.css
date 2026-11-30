@@ -394,6 +394,21 @@ footer { color: var(--muted); font-size: 0.92rem; display: flex; gap: 12px 24px;
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Авторы */
+#authors { background: none; padding-inline: 0; }
+#authors .eyebrow { background: var(--accent-soft); color: var(--on-accent-soft); }
+.authors { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.author { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 20px; padding: 28px; border-radius: var(--radius); background: var(--surface-2); }
+.author p { color: var(--muted); }
+.author .chips { grid-column: 1 / -1; }
+.avatar {
+  width: 88px; aspect-ratio: 1; display: grid; place-items: center; color: var(--sky);
+  font: 760 2.2rem/1 var(--font-display); font-stretch: 112%;
+  mask: url("img/shape-cookie.svg") center / contain no-repeat; -webkit-mask: url("img/shape-cookie.svg") center / contain no-repeat;
+}
+.avatar.clover { mask-image: url("img/shape-clover.svg"); -webkit-mask-image: url("img/shape-clover.svg"); }
+.avatar.blue { background: var(--s-blue); }
+.avatar.green { background: var(--s-green); }
 /* Страница HypeOS (/os/): цвет раздела задаётся классом */
 section.tone-blue   { background: var(--blue-c);   color: var(--on-blue-c); }
 section.tone-green  { background: var(--green-c);  color: var(--on-green-c); }

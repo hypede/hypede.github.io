@@ -37,7 +37,7 @@ const STRINGS = {
         volume: 'Volume', brightness: 'Brightness', screenshot: 'Screenshot', lock: 'Lock', power: 'Power off',
         battery: 'Battery %s %', version: 'HypeDE 0.7 · demo',
         powerTitle: 'Power', powerText: 'In the demo you can leave to the site; shutting down needs a real computer.',
-        leave: 'Leave the demo', restart: 'Restart', shutdown: 'Shut down',
+        leave: 'Leave the demo', restart: 'Restart', shutdown: 'Shut down', sleep: 'Sleep', timeLeft: '%s % · %s left',
         welcomeTitle: 'Welcome to HypeDE', welcomeBody: 'This is a live demo. Try the launcher (the ring on the left), quick settings (the clock on the right) and the apps on the shelf.',
         gotIt: 'Got it',
         lockHint: 'Press any key or click to unlock', guest: 'Guest', signIn: 'Sign in', noPassword: 'No password in the demo',
@@ -97,7 +97,7 @@ const STRINGS = {
         volume: 'Громкость', brightness: 'Яркость', screenshot: 'Снимок экрана', lock: 'Заблокировать', power: 'Выключение',
         battery: 'Батарея %s %', version: 'HypeDE 0.7 · демо',
         powerTitle: 'Выключение', powerText: 'Из демо можно уйти на сайт, а выключать и перезагружать — настоящий компьютер.',
-        leave: 'Выйти из демо', restart: 'Перезагрузить', shutdown: 'Выключить',
+        leave: 'Выйти из демо', restart: 'Перезагрузить', shutdown: 'Выключить', sleep: 'Ожидание', timeLeft: '%s % · осталось %s',
         welcomeTitle: 'Добро пожаловать в HypeDE', welcomeBody: 'Это живое демо. Попробуйте лаунчер (кольцо слева), быстрые настройки (часы справа) и программы на полке.',
         gotIt: 'Понятно',
         lockHint: 'Нажмите любую клавишу или щёлкните, чтобы разблокировать', guest: 'Гость', signIn: 'Войти',
@@ -192,6 +192,43 @@ function icon(name, cls = 'i') {
     return svg;
 }
 
+// Фигуры-индикатор загрузки, как в HypeDE (shell/…/shapes.js)
+const SHAPES = [[12, 0.055], [4, 0.22], [8, 0.09], [6, 0.13]];
+const SHAPE_COLORS = {
+    light: [[11, 87, 208], [30, 142, 62], [249, 171, 0], [238, 103, 92]],
+    dark: [[124, 172, 248], [109, 213, 140], [253, 214, 99], [242, 139, 130]],
+};
+const stillShapes = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function shapeLoader(size, palette) {
+    const dpr = devicePixelRatio || 1;
+    const canvas = h('canvas', {class: 'shape-loader', width: String(size * dpr), height: String(size * dpr),
+        style: {width: `${size}px`, height: `${size}px`}});
+    const ctx = canvas.getContext('2d');
+    const t0 = performance.now();
+    const draw = now => {
+        const ms = Math.max(0, now - t0), phase = ms / 900;
+        const i = Math.floor(phase) % 4, j = (i + 1) % 4;
+        const x = Math.min(1, Math.max(0, (phase % 1 - 0.33) / 0.67)), f = x * x * (3 - 2 * x);
+        const [[n1, a1], [n2, a2]] = [SHAPES[i], SHAPES[j]];
+        const c = size * dpr / 2, turn = ms / 5000 * 2 * Math.PI;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.beginPath();
+        for (let k = 0; k < 96; k++) {
+            const t = k / 96 * 2 * Math.PI;
+            const r = ((1 + a1 * Math.cos(n1 * t)) / (1 + a1) * (1 - f) + (1 + a2 * Math.cos(n2 * t)) / (1 + a2) * f) * c;
+            ctx.lineTo(c + r * Math.sin(t + turn), c - r * Math.cos(t + turn));
+        }
+        const colors = SHAPE_COLORS[palette];
+        ctx.fillStyle = `rgb(${colors[i].map((v, n) => Math.round(v + (colors[j][n] - v) * f)).join(',')})`;
+        ctx.fill();
+        if (!stillShapes && (canvas.isConnected || ms < 200))
+            requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+    return canvas;
+}
+
 const appIcon = id => h('img', {class: 'app-icon', src: `${BASE}apps/dev.hypede.${id}.svg`, alt: '', draggable: 'false'});
 
 function fmtSize(bytes) {
@@ -258,10 +295,28 @@ const datePill = h('button', {class: 'pill datepill', 'aria-expanded': 'false'},
 const timeLabel = h('span');
 const statusPill = h('button', {class: 'pill', 'aria-expanded': 'false', 'aria-label': S.settings},
     timeLabel, icon('network-wireless'), icon('battery-full'));
+const notifPill = h('button', {class: 'notif-pill', hidden: true, onclick: () => datePill.click()});
 const shelf = h('nav', {class: 'shelf', 'aria-label': 'Shelf'},
-    ring, island, shelfApps, h('div', {class: 'tray'}, datePill, statusPill));
+    ring, island, shelfApps, h('div', {class: 'tray'}, notifPill, datePill, statusPill));
+// Пилюля с числом уведомлений, как в трее HypeDE
+new MutationObserver(() => {
+    notifPill.textContent = String(toasts.children.length);
+    notifPill.hidden = toasts.children.length === 0;
+}).observe(toasts, {childList: true});
 
 root.append(wallpaper, desktopIcons, widgets, windowsLayer, snapPreview, shelf, toasts, night, dimLayer, tooltip);
+
+// Загрузка рабочего стола
+const boot = h('div', {class: 'boot'}, shapeLoader(64, 'dark'));
+root.append(boot);
+setTimeout(() => {
+    boot.classList.add('gone');
+    setTimeout(() => boot.remove(), 450);
+}, 1100);
+
+const pointer = {x: innerWidth / 2, y: innerHeight / 2};
+for (const type of ['pointermove', 'pointerdown'])
+    root.addEventListener(type, e => Object.assign(pointer, {x: e.clientX, y: e.clientY}), {passive: true, capture: true});
 
 function applyLook() {
     root.dataset.scheme = state.scheme;
@@ -613,9 +668,18 @@ function launch(app, ...args) {
             existing.focus();
         return existing;
     }
-    shelfApps.querySelector(`[data-app="${app}"]`)?.classList.add('bounce');
-    setTimeout(() => shelfApps.querySelector(`[data-app="${app}"]`)?.classList.remove('bounce'), 650);
-    return APPS[app].open(...args);
+    // Значок программы на фигурах у курсора, пока она открывается
+    const size = 56, gap = 18;
+    const side = (p, length) => p + gap + size <= length ? p + gap : p - gap - size;
+    const splash = h('div', {class: 'launch-splash', style: {left: `${side(pointer.x, innerWidth)}px`,
+        top: `${side(pointer.y, innerHeight)}px`}}, shapeLoader(size, state.scheme), appIcon(app));
+    root.append(splash);
+    setTimeout(() => {
+        splash.classList.add('gone');
+        setTimeout(() => splash.remove(), 250);
+        APPS[app].open(...args);
+    }, 450);
+    return null;
 }
 
 // Полка
@@ -856,13 +920,16 @@ qs.render = () => {
         setLook(key, !state[key]);
         qs.render();
     };
+    // Меню выключения — над кнопкой питания, как в HypeDE
+    const item = (iconName, label, run) => h('button', {class: 'power-item', onclick: run}, icon(iconName), h('span', {}, label));
+    const powerMenu = h('div', {class: 'power-menu', hidden: true},
+        item('system-lock-screen', S.lock, () => lock()),
+        item('night-light', S.sleep, () => full(S.sleep)),
+        item('system-shutdown', S.restart, () => full(S.restart)),
+        item('system-shutdown', S.shutdown, () => full(S.shutdown)),
+        h('hr'),
+        item('go-previous', S.leave, () => (location.href = HOME_URL)));
     qs.el.replaceChildren(
-        h('div', {class: 'qs-top'},
-            h('button', {class: 'round-btn', 'aria-label': S.screenshot, onclick: () => full(S.screenshot)}, icon('applications-graphics')),
-            h('button', {class: 'round-btn', 'aria-label': S.settings, onclick: () => launch('Settings')}, icon('emblem-system')),
-            h('button', {class: 'round-btn', 'aria-label': S.lock, onclick: () => lock()}, icon('system-lock-screen')),
-            h('span', {class: 'spacer'}),
-            h('button', {class: 'round-btn', 'aria-label': S.power, onclick: powerDialog}, icon('system-shutdown'))),
         h('div', {class: 'tiles'},
             tile('network-wireless', S.wifi, S.connected, true, () => full(S.wifi)),
             tile('bluetooth', S.bluetooth, S.off, false, () => full(S.bluetooth)),
@@ -874,23 +941,25 @@ qs.render = () => {
             tile('night-light', S.night, state.night ? S.on : S.off, state.night, toggle('night')),
             tile('battery-full', S.saver, state.saver ? S.on : S.off, state.saver, toggle('saver')),
             tile('network-vpn', S.vpn, S.off, false, () => full(S.vpn)),
-            tile('power-profile-balanced', S.focus, S.off, false, () => full(S.focus))),
+            tile('power-profile-balanced', S.focus, S.off, false, () => full(S.focus)),
+            tile('applications-graphics', S.screenshot, '', false, () => full(S.screenshot))),
         h('label', {class: 'slider'}, icon('audio-volume-high'),
             h('input', {type: 'range', min: '0', max: '100', value: '70', 'aria-label': S.volume})),
         h('label', {class: 'slider'}, icon('display-brightness'),
             h('input', {type: 'range', min: '20', max: '100', value: String(state.brightness), 'aria-label': S.brightness,
                 oninput: e => setLook('brightness', Number(e.target.value))})),
-        h('div', {class: 'qs-foot'}, h('span', {}, t('battery', '87')), h('span', {}, S.version)));
+        powerMenu,
+        h('div', {class: 'qs-foot'},
+            h('button', {class: 'round-btn', 'aria-label': S.power, 'aria-expanded': 'false',
+                onclick: e => {
+                    powerMenu.hidden = !powerMenu.hidden;
+                    e.currentTarget.setAttribute('aria-expanded', String(!powerMenu.hidden));
+                }}, icon('system-shutdown')),
+            h('span', {class: 'battery'}, t('timeLeft', '87', '4:10')),
+            h('span', {class: 'spacer'}),
+            h('button', {class: 'round-btn', 'aria-label': S.lock, onclick: () => lock()}, icon('system-lock-screen')),
+            h('button', {class: 'round-btn', 'aria-label': S.settings, onclick: () => launch('Settings')}, icon('emblem-system'))));
 };
-
-function powerDialog() {
-    closePopups();
-    dialog({iconName: 'system-shutdown', title: S.powerTitle, text: S.powerText, actions: [
-        {label: S.leave, href: HOME_URL},
-        {label: S.restart, quiet: true, run: () => full(S.restart)},
-        {label: S.shutdown, quiet: true, run: () => full(S.shutdown)},
-    ]});
-}
 
 // Календарь
 

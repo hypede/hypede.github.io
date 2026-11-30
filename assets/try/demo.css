@@ -19,7 +19,7 @@
   --sidebar: #f7f9fc;
   --shadow: 0 10px 40px rgba(16, 24, 40, 0.22), 0 2px 6px rgba(16, 24, 40, 0.10);
   --radius: 20px;
-  --font: "Figtree", "Roboto", "Segoe UI", system-ui, sans-serif;
+  --font: "Google Sans Flex", "Google Sans", "Roboto Flex", "Roboto", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   --shelf-h: 56px;
   position: fixed;
@@ -134,8 +134,6 @@
 .hd .shelf-app:hover { background: var(--hover); }
 .hd .shelf-app .app-icon { width: 36px; height: 36px; transition: transform 200ms cubic-bezier(.2,.9,.3,1.4); }
 .hd .shelf-app:hover .app-icon { transform: scale(1.12); }
-.hd .shelf-app.bounce .app-icon { animation: hd-bounce 600ms ease; }
-@keyframes hd-bounce { 30% { transform: translateY(-10px); } 60% { transform: translateY(0); } 80% { transform: translateY(-3px); } }
 .hd .shelf-app .dot {
   position: absolute; bottom: 2px; left: 50%; width: 6px; height: 6px; margin-left: -3px;
   border-radius: 3px; background: var(--fg); opacity: 0; transition: opacity 200ms, width 200ms, margin 200ms;
@@ -205,8 +203,6 @@
 .hd .chip:hover { background: var(--tile-hover); }
 
 .hd .qs { right: 10px; bottom: calc(var(--shelf-h) + 10px); width: 400px; padding: 16px; max-width: calc(100vw - 20px); }
-.hd .qs-top { display: flex; gap: 8px; margin-bottom: 12px; }
-.hd .qs-top .spacer { flex: 1; }
 .hd .round-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tile); }
 .hd .round-btn:hover { background: var(--tile-hover); }
 .hd .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -221,8 +217,34 @@
 .hd .qtile .s { font-size: 12px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hd .slider { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .hd .slider input { flex: 1; accent-color: var(--accent); height: 28px; }
-.hd .qs-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
-  color: var(--dim); font-size: 12.5px; }
+.hd .qs-foot { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: var(--dim); font-size: 12.5px; }
+.hd .qs-foot .battery { margin-left: 4px; }
+.hd .qs-foot .spacer { flex: 1; }
+/* Меню выключения над кнопкой питания */
+.hd .power-menu {
+  position: absolute; left: 16px; bottom: 66px; width: 240px; padding: 8px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--bubble-border); box-shadow: var(--shadow); z-index: 2;
+}
+.hd .power-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 12px; }
+.hd .power-item:hover { background: var(--hover); }
+.hd .power-menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+/* Пилюля с числом уведомлений */
+.hd .notif-pill {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 600;
+  background: var(--accent); color: var(--accent-fg);
+}
+/* Фигуры загрузки: экран загрузки и значок у курсора при запуске программы */
+.hd .boot {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: linear-gradient(#0b1020, #141c33); transition: opacity 400ms;
+}
+.hd .launch-splash { position: fixed; z-index: 90; width: 56px; height: 56px; display: grid; place-items: center;
+  pointer-events: none; animation: hd-pop 250ms ease-out; transition: opacity 250ms, transform 250ms; }
+.hd .launch-splash > * { grid-area: 1 / 1; }
+.hd .launch-splash .app-icon { width: 28px; height: 28px; }
+.hd .boot.gone, .hd .launch-splash.gone { opacity: 0; }
+.hd .launch-splash.gone { transform: scale(1.1); }
+@keyframes hd-pop { from { opacity: 0; transform: scale(0.8); } }
 
 .hd .calendar { right: 120px; bottom: calc(var(--shelf-h) + 10px); width: 320px; padding: 16px; }
 .hd .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
