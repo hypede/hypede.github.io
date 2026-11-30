@@ -394,6 +394,25 @@ footer { color: var(--muted); font-size: 0.92rem; display: flex; gap: 12px 24px;
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Страница HypeOS (/os/): цвет раздела задаётся классом */
+section.tone-blue   { background: var(--blue-c);   color: var(--on-blue-c); }
+section.tone-green  { background: var(--green-c);  color: var(--on-green-c); }
+section.tone-yellow { background: var(--yellow-c); color: var(--on-yellow-c); }
+section.tone-pink   { background: var(--pink-c);   color: var(--on-pink-c); }
+section.tone-plain  { background: none; padding-inline: 0; }
+.os-page .stage .screen { max-width: 760px; margin-inline: auto; }
+.os-page .steps { margin-top: 28px; }
+.lessons { counter-reset: lesson; }
+.lessons li { counter-increment: lesson; background: var(--surface); color: var(--ink); }
+.lessons li::before { content: counter(lesson) ". "; color: var(--muted); }
+.lessons + .gallery { margin-top: 28px; }
+.downloads article { align-content: stretch; }
+.downloads .button { justify-self: start; margin-top: 8px; font-family: var(--font-mono); font-size: 0.85rem; }
+.note { margin-top: 20px; color: var(--muted); max-width: 72ch; }
+.note + .code { margin-top: 16px; }
+.more { margin-top: 20px; font-weight: 600; }
+.more a { color: inherit; }
+
 /* Страница эмодзи */
 .emoji-page { gap: 48px; padding-bottom: 48px; }
 .emoji-page .hero { padding-top: 48px; gap: 24px; justify-items: start; }

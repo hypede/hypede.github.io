@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HypeOS</title>
+<meta name="description" content="HypeOS — это Arch Linux с рабочим столом HypeDE, понятный тем, кто только знакомится с Linux: графический установщик, Школа Linux и терминал, который исправляет опечатки.">
+<meta property="og:title" content="HypeOS">
+<meta property="og:description" content="HypeOS — это Arch Linux с рабочим столом HypeDE, понятный тем, кто только знакомится с Linux: графический установщик, Школа Linux и терминал, который исправляет опечатки.">
+<meta property="og:image" content="https://hypede.github.io/assets/img/os-installer.webp">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://hypede.github.io/os/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+<main class="page os-page">
+
+  <header class="hero" id="top" data-launcher="В начало">
+    <div class="hero-copy">
+    <div class="brand">
+      <a class="home" href="../../ru/"><img src="../../assets/img/logo.svg" alt="" width="36" height="36">HypeOS</a>
+      <a class="lang" href="../../os/" hreflang="en" lang="en">English</a>
+    </div>
+    <h1>HypeOS: Arch&nbsp;Linux, понятный с первого дня.</h1>
+    <p class="lede">HypeOS — это <strong>Arch Linux с рабочим столом HypeDE</strong>, оболочкой в стиле Chrome OS на GNOME. Она для тех, кто только знакомится с Linux: <strong>графический установщик</strong>, десять уроков в <strong>Школе Linux</strong> и терминал, который <strong>исправляет опечатки</strong>. Внутри — обычный Arch: pacman, AUR и свежие пакеты каждый день.</p>
+    <div class="actions">
+      <a class="button alpha" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest" data-alpha><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Скачать ISO</span></a>
+      <a class="button" href="../../ru/try/">Попробовать HypeDE в браузере</a>
+      <a class="button quiet" href="https://github.com/hypede/alpha-hypede">Исходники на GitHub</a>
+    </div>
+    </div>
+    <div class="stage">
+      <span class="shape cookie" aria-hidden="true"></span><span class="shape clover" aria-hidden="true"></span><span class="shape sunny" aria-hidden="true"></span>
+      <figure class="screen"><img src="../../assets/img/os-installer.webp" width="800" height="670" alt="Приветствие установщика с кнопкой установки и вариантом «пока попробовать»"></figure>
+    </div>
+  </header>
+
+  <ul class="badges" aria-label="HypeOS в цифрах">
+    <li class="cookie"><span class="shape cookie" aria-hidden="true"></span><b>9<small></small></b><span>рабочих столов на выбор</span></li>
+    <li class="clover"><span class="shape clover" aria-hidden="true"></span><b>10<small></small></b><span>уроков в Школе Linux</span></li>
+    <li class="sunny"><span class="shape sunny" aria-hidden="true"></span><b>46<small></small></b><span>эмодзи, свободных для всех</span></li>
+    <li class="flower"><span class="shape flower" aria-hidden="true"></span><b>2<small></small></b><span>архитектуры: x86_64 и ARM</span></li>
+  </ul>
+
+  <section id="about" class="tone-blue" data-launcher="О системе">
+    <div class="section-head">
+      <span class="eyebrow">Что такое HypeOS</span>
+      <h2>Система для людей на основе Arch.</h2>
+      <p>HypeDE — рабочий стол, HypeOS — вся система, которая ставится с ISO. Имена пакетов, ключи настроек и пути остаются <code>hypede</code>.</p>
+    </div>
+    <div class="how">
+      <article><h3>Внутри Arch Linux</h3><p>Те же пакеты, <code>pacman</code> и AUR. В <code>/etc/os-release</code> написано HypeOS и <code>ID_LIKE=arch</code>, так что программы, которые ищут Arch, работают.</p></article>
+      <article><h3>Сверху HypeDE</h3><p>Полка, лаунчер, быстрые настройки и экран блокировки, сверенные с ChromeOS, на нетронутом GNOME Shell.</p></article>
+      <article><h3>Непрерывные обновления</h3><p>Больших обновлений нет: <code>sudo pacman -Syu</code> обновляет и HypeDE, и всю систему. Каждое изменение CI собирает для x86_64 и aarch64.</p></article>
+      <article><h3>GNOME остаётся рядом</h3><p>HypeDE — отдельный сеанс. GNOME стоит всегда, на экране входа можно выбрать любой.</p></article>
+    </div>
+  </section>
+
+  <section id="installer" class="tone-plain" data-launcher="Установщик">
+    <div class="section-head">
+      <span class="eyebrow">Установщик</span>
+      <h2>Как настройка Chromebook, только для ПК.</h2>
+      <p>Установщик открывается сам через несколько секунд после входа в живой сеанс. Один шаг — один экран.</p>
+    </div>
+    <div class="gallery">
+      <figure class="screen"><img src="../../assets/img/os-installer.webp" width="800" height="670" loading="lazy" alt="Установщик: приветствие"></figure>
+      <figure class="screen"><img src="../../assets/img/os-desktops.webp" width="800" height="670" loading="lazy" alt="Установщик: выбор рабочих столов"></figure>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Приветствие</h3><p>Установить сразу или сначала попробовать живой сеанс и вернуться позже.</p></div></div>
+      <div class="step"><div><h3>Диск</h3><p>Диски от 8 ГБ с размером, моделью и тем, что на них уже стоит (Windows, Linux). Флешки, с которой загружен ISO, в списке нет. Выбранный диск стирается целиком.</p></div></div>
+      <div class="step"><div><h3>Учётная запись</h3><p>Имя, логин (подставляется из имени, кириллица переводится в латиницу), пароль, имя компьютера и одна из 20 картинок.</p></div></div>
+      <div class="step"><div><h3>Рабочие столы</h3><p>HypeDE и GNOME есть всегда. Можно добавить KDE Plasma, COSMIC, Cinnamon, Xfce, Hyprland, Niri или Openbox: они скачиваются во время установки. Тайловые помечены «для опытных».</p></div></div>
+      <div class="step"><div><h3>Проверка и установка</h3><p>Что будет сделано, затем «Стереть диск и установить» с подтверждением. Ход в процентах и советы по HypeDE, сеть не нужна.</p></div></div>
+      <div class="step"><div><h3>Готово</h3><p>«Перезагрузить». Система грузится и в BIOS, и в UEFI. Если что-то пошло не так, установщик покажет ошибку и журнал.</p></div></div>
+    </div>
+  </section>
+
+  <section id="school" class="tone-green" data-launcher="Школа">
+    <div class="section-head">
+      <span class="eyebrow">Школа Linux</span>
+      <h2>Десять коротких уроков о терминале.</h2>
+      <p>Шаг за шагом, с заданиями, которые проверяют ответ. Прогресс сохраняется: можно остановиться и вернуться позже.</p>
+    </div>
+    <ol class="chips lessons">
+      <li>Первое знакомство с терминалом</li>
+      <li>Папки и навигация</li>
+      <li>Файлы: создать, скопировать, удалить</li>
+      <li>Смотреть и править текстовые файлы</li>
+      <li>Как установить программу</li>
+      <li>sudo и права доступа</li>
+      <li>Узнать о своей системе</li>
+      <li>Программы, которые работают</li>
+      <li>Поиск и помощь</li>
+      <li>Фишки терминала в HypeOS</li>
+    </ol>
+    <div class="gallery">
+      <figure class="screen"><img src="../../assets/img/os-school.webp" width="820" height="680" loading="lazy" alt="Школа Linux: список уроков"></figure>
+      <figure class="screen"><img src="../../assets/img/os-school-task.webp" width="820" height="680" loading="lazy" alt="Школа Linux: задание с проверкой ответа"></figure>
+    </div>
+  </section>
+
+  <section id="terminal" class="tone-yellow" data-launcher="Терминал">
+    <div class="section-head">
+      <span class="eyebrow">Терминал</span>
+      <h2>Терминал исправляет опечатки.</h2>
+      <p>Наберите <code>tastgrtch</code> — он предложит <code>fastfetch</code>. Наберите программу, которой нет, — предложит её установить. Работает в fish и bash. Выключается в «Настройки › Приложения › Терминал».</p>
+    </div>
+    <figure class="screen"><img src="../../assets/img/os-terminal.webp" width="1020" height="620" loading="lazy" alt="Терминал: опечатка в команде и предложенное исправление"></figure>
+  </section>
+
+  <section id="emoji" class="tone-pink" data-launcher="Эмодзи">
+    <div class="section-head">
+      <span class="eyebrow">Эмодзи</span>
+      <h2>46 эмодзи HypeOS, свободных для всех.</h2>
+      <p>Лица, символы и значки вроде <code>sudo</code> и <code>btw</code> для Telegram, Discord и своих проектов, под лицензией GPL-3.0-or-later.</p>
+    </div>
+    <figure class="screen"><img src="../../assets/img/os-emoji.webp" width="1576" height="552" loading="lazy" alt="Эмодзи HypeOS: лица, сердечки и значки"></figure>
+    <p class="more"><a href="../../ru/emoji/">Все эмодзи и скачивание →</a></p>
+  </section>
+
+  <section id="download" class="tone-plain" data-launcher="Скачать">
+    <div class="section-head">
+      <span class="eyebrow">Скачать</span>
+      <h2>Выберите, где запускать.</h2>
+      <p>HypeOS 8.0.0ALPHA — первая альфа. Пробуйте в виртуальной машине или на запасном компьютере, а не на рабочем.</p>
+    </div>
+    <div class="how downloads">
+      <article><span class="stack">x86_64</span><h3>ISO для ПК и виртуальных машин</h3><p>VirtualBox, VMware, QEMU и обычные компьютеры. В VirtualBox: тип Linux, Arch Linux (64-bit), 4 ГБ памяти, 2 процессора, диск 25 ГБ, VMSVGA и 128 МБ видеопамяти.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest" data-alpha>HypeOS-x86_64.iso</a></article>
+      <article><span class="stack">Apple M1 и новее</span><h3>HypeDE Touch для Mac</h3><p>Готовая виртуальная машина для UTM: Arch Linux ARM и HypeDE в режиме планшета. Распакуйте и откройте двойным щелчком.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/touch-latest">HypeDE-Touch-aarch64.utm.zip</a></article>
+      <article><span class="stack">A12 и новее, от 3 ГБ памяти</span><h3>Touch Lite для iPhone и iPad</h3><p>Облегчённая сборка для UTM с JIT: 2 ядра, 1,5 ГБ памяти, HypeDE в лёгком режиме без размытия и анимаций.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/touch-latest">HypeDE-Touch-Lite-aarch64.utm.zip</a></article>
+    </div>
+    <p class="note">В живом сеансе пользователь <strong>hypede</strong>, пароль <strong>hypede</strong>. В сборках для Mac и iPad смените его первым делом: <code>passwd</code>.</p>
+    <p class="note">Уже стоит Arch или CachyOS? ISO не нужен. Добавьте репозиторий альфы над <code>[core]</code> в <code>/etc/pacman.conf</code>, выполните <code>sudo pacman -Syu hypede-git</code> и выберите HypeDE на экране входа.</p>
+    <pre class="code"><code id="cmd-repo">[hypede]
+SigLevel = Optional TrustAll
+Server = https://github.com/hypede/alpha-hypede/releases/download/repo-$arch</code><button type="button" data-copy="cmd-repo" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>
+  </section>
+
+  <section class="cta" id="try" data-launcher="Попробовать">
+    <span class="shape flower" aria-hidden="true"></span><span class="shape cookie" aria-hidden="true"></span>
+    <span class="eyebrow">Без установки</span>
+    <h2>Посмотрите HypeDE до скачивания.</h2>
+    <p>Демо работает прямо в браузере.</p>
+    <a class="button big" href="../../ru/try/">Открыть демо</a>
+  </section>
+
+  <footer>
+    <span>HypeOS и HypeDE — свободные программы под лицензией GPL-3.0-or-later.</span>
+    <a href="https://github.com/hypede/alpha-hypede/issues">Сообщить о проблеме</a>
+    <a href="https://t.me/hypede_dev">Канал в Telegram</a>
+    <a href="https://discord.gg/6NPVcJZvu">Сервер Discord</a>
+    <span>Проект не связан с Google и Arch Linux. Все изображения — свои.</span>
+  </footer>
+</main>
+
+<dialog id="alpha-dialog" class="alpha-dialog" aria-labelledby="alpha-title">
+  <form method="dialog">
+    <h2 id="alpha-title"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>HypeOS 8.0.0ALPHA нестабильна</span></h2>
+    <p>Это первая альфа. Будут ошибки и недоделки: обновление может сломать сеанс или сбросить настройки.</p>
+    <ul>
+      <li>Пробуйте в виртуальной машине или на запасном компьютере, а не на рабочем.</li>
+      <li>Сохраните важное перед установкой.</li>
+    </ul>
+    <label class="alpha-ack"><input type="checkbox" id="alpha-ack"> Я понимаю, что альфа нестабильна</label>
+    <div class="actions">
+      <a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest" data-alpha-link aria-disabled="true" tabindex="-1">Скачать ISO</a>
+      <button class="button quiet" value="cancel">Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<nav class="shelf" aria-label="Site">
+  <button class="ring" type="button" aria-label="Launcher" aria-expanded="false" aria-controls="launcher"></button>
+  <div class="shelf-apps">
+    <a href="../../ru/" aria-label="HypeDE"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg><span>HypeDE</span></a>
+    <a href="#about" aria-label="О системе"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>О системе</span></a>
+    <a href="#installer" aria-label="Установщик"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 4h16v12H4zm2 2v8h12V6zM2 18h20v2H2z"/></svg><span>Установщик</span></a>
+    <a href="#school" aria-label="Школа"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg><span>Школа</span></a>
+    <a href="#terminal" aria-label="Терминал"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 4h18v16H3zm2 4v10h14V8zm2 2 3 2.5L7 15l-1-1.2 1.6-1.3L6 11.2zm4.5 4h5v1.5h-5z"/></svg><span>Терминал</span></a>
+    <a href="#emoji" aria-label="Эмодзи"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18a6 6 0 0 1-5.2-3h10.4A6 6 0 0 1 12 18z"/></svg><span>Эмодзи</span></a>
+    <a href="#download" aria-label="Скачать"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg><span>Скачать</span></a>
+    <a href="../../wiki/ru/" aria-label="Вики"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a.5.5 0 0 0 0 1H20v3H6.5A2.5 2.5 0 0 1 4 19.5zM8 6v2h8V6z"/></svg><span>Вики</span></a>
+  </div>
+  <div class="tray" aria-label="Your local time">
+    <span class="date"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c3.9 0 7.4 1.5 10 4l-10 11L2 9c2.6-2.5 6.1-4 10-4z"/></svg>
+    <span class="time"></span>
+  </div>
+</nav>
+
+<div class="bubble" id="launcher" hidden>
+  <label for="launcher-search">Поиск по странице или пример</label>
+  <input id="launcher-search" type="search" placeholder="Скачать, Школа, 12*(3+4)…" autocomplete="off">
+  <div class="calc" hidden></div>
+  <ul></ul>
+</div>
+</body>
+</html>
