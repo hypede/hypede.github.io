@@ -437,3 +437,6 @@ section.tone-plain  { background: none; padding-inline: 0; }
 .emoji-grid a:hover { background: var(--accent-soft); color: var(--on-accent-soft); }
 .emoji-grid img { width: 72px; height: 72px; }
 .emoji-how { max-width: 70ch; }
+
+/* История альф после блока с кодом */
+.code + .section-head { margin-top: 88px; }
