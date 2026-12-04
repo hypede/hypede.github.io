@@ -28,7 +28,7 @@
     <h1>HypeOS: Arch&nbsp;Linux that is easy from the first day.</h1>
     <p class="lede">HypeOS is <strong>Arch Linux with the HypeDE desktop</strong>, a Chrome OS–style shell on GNOME. It is made for people who are new to Linux: a <strong>graphical installer</strong>, ten lessons in <strong>Linux School</strong> and a terminal that <strong>fixes your typos</strong>. Underneath it is ordinary Arch: pacman, the AUR and fresh packages every day.</p>
     <div class="actions">
-      <a class="button alpha" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest" data-alpha><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Download the ISO</span></a>
+      <a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest">Download HypeOS 1.0</a>
       <a class="button" href="../try/">Try HypeDE in your browser</a>
       <a class="button quiet" href="https://github.com/hypede/alpha-hypede">Source on GitHub</a>
       <a class="button quiet" href="https://extensions.hypede.xyz/catalog/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg><span>Extensions and themes</span></a>
@@ -128,10 +128,10 @@
     <div class="section-head">
       <span class="eyebrow">Download</span>
       <h2>Pick how you want to run it.</h2>
-      <p>HypeOS 0.9.0ALPHA is the second alpha. Try it in a virtual machine or on a spare computer, not on the one you work on.</p>
+      <p>HypeOS 1.0 is the first stable release. Earlier versions stay downloadable below.</p>
     </div>
     <div class="how downloads">
-      <article><span class="stack">x86_64</span><h3>ISO for PCs and virtual machines</h3><p>VirtualBox, VMware, QEMU and ordinary computers. In VirtualBox: type Linux, Arch Linux (64-bit), 4 GB of memory, 2 processors, a 25 GB disk, VMSVGA with 128 MB of video memory.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest" data-alpha>HypeOS-x86_64.iso</a></article>
+      <article><span class="stack">x86_64</span><h3>ISO for PCs and virtual machines</h3><p>VirtualBox, VMware, QEMU and ordinary computers. In VirtualBox: type Linux, Arch Linux (64-bit), 4 GB of memory, 2 processors, a 25 GB disk, VMSVGA with 128 MB of video memory.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/iso-latest">HypeOS-x86_64.iso</a></article>
       <article><span class="stack">Apple M1 and newer</span><h3>HypeDE Touch for Mac</h3><p>A ready virtual machine for UTM: Arch Linux ARM with HypeDE in tablet mode. Unzip it and open it with a double click.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/touch-latest">HypeDE-Touch-aarch64.utm.zip</a></article>
       <article><span class="stack">A12 and newer, 3 GB of memory</span><h3>Touch Lite for iPhone and iPad</h3><p>A lighter build for UTM with JIT: 2 cores, 1.5 GB of memory, HypeDE in lite mode without blur and animations.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/touch-latest">HypeDE-Touch-Lite-aarch64.utm.zip</a></article>
     </div>
@@ -141,12 +141,13 @@
 SigLevel = Optional TrustAll
 Server = https://github.com/hypede/alpha-hypede/releases/download/repo-$arch</code><button type="button" data-copy="cmd-repo" data-done="Copied" data-select="Selected">Copy</button></pre>
     <div class="section-head" id="history">
-      <span class="eyebrow">Alpha history</span>
-      <h2>Every alpha stays downloadable.</h2>
-      <p>If something breaks in a new alpha, take the previous one. Each version page has the ISO and a <code>pacman -U</code> line that puts that version back on an installed system.</p>
+      <span class="eyebrow">Version history</span>
+      <h2>Every version stays downloadable.</h2>
+      <p>If something breaks in a new version, take the previous one. Each version page has the ISO and a <code>pacman -U</code> line that puts that version back on an installed system.</p>
     </div>
     <div class="how downloads">
-      <article><span class="stack">December 2026 · latest</span><h3>0.9.0 alpha</h3><p>Themes with their own sounds, icons and styles, the Big Screen theme for a TV, a loading screen while a theme is applied, taller quick settings tiles and fixes in Settings.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/v0.9.0-alpha">ISO and package</a></article>
+      <article><span class="stack">December 2026 · latest</span><h3>1.0</h3><p>The first stable release: everything from the alphas, Theme Studio, the extensions catalog, a fixed lock screen and the Roboto shell font.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/v1.0.0">ISO and package</a></article>
+      <article><span class="stack">December 2026</span><h3>0.9.0 alpha</h3><p>Themes with their own sounds, icons and styles, the Big Screen theme for a TV, a loading screen while a theme is applied, taller quick settings tiles and fixes in Settings.</p><a class="button quiet" href="https://github.com/hypede/alpha-hypede/releases/tag/v0.9.0-alpha">ISO and package</a></article>
       <article><span class="stack">November 2026</span><h3>0.8.0 alpha</h3><p>The ChromeOS-style redesign: new icons and sounds, laptop gestures and the morphing loading shapes. Inside the system it is called 8.0.0ALPHA.</p><a class="button quiet" href="https://github.com/hypede/alpha-hypede/releases/tag/v0.8.0-alpha">ISO and package</a></article>
     </div>
   </section>
