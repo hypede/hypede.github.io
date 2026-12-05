@@ -9,6 +9,7 @@
 // установленном HypeDE» со ссылкой на установку.
 
 import {evaluate, looksLikeMath} from '../calculator.js';
+import '../season.js';
 
 const BASE = new URL('./', import.meta.url).href;
 const SITE = new URL('../../', import.meta.url);

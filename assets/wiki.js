@@ -1,5 +1,7 @@
 // Вики: поиск по всем страницам, подсветка текущего раздела в оглавлении,
 // кнопки «Копировать» у блоков кода.
+import './season.js';
+
 const body = document.body;
 const input = document.querySelector('.wiki-search input');
 const nav = document.querySelector('.wiki-nav ul');

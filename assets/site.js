@@ -1,6 +1,7 @@
 // The site's shelf: live clock, launcher bubble with section search and the
 // same calculator HypeDE's launcher uses, copy buttons, current-section pill.
 import {evaluate, looksLikeMath} from './calculator.js';
+import './season.js';
 
 const lang = document.documentElement.lang.startsWith('ru') ? 'ru' : 'en';
 
