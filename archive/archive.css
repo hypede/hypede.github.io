@@ -1,0 +1,75 @@
+/* Архив выпусков HypeDE: токены и формы те же, что у hypede.xyz (assets/site.css). */
+:root {
+  --sky: #f8fafd; --surface: #ffffff; --surface-2: #eef2f9; --ink: #1f1f1f; --muted: #444746; --line: #dde3ea;
+  --accent: #0b57d0; --on-accent: #ffffff;
+  --green-c: #c4eed0; --on-green-c: #072711;
+  --yellow-c: #ffdf99; --on-yellow-c: #251a00;
+  --lilac-c: #e8def8; --on-lilac-c: #1d192b;
+  --blue-c: #d3e3fd; --on-blue-c: #041e49;
+  --shadow: 0 1px 3px rgba(31, 31, 31, 0.08), 0 4px 16px rgba(31, 31, 31, 0.06);
+  --font: "Roboto Flex", Roboto, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --radius: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #111318; --surface: #1b1e24; --surface-2: #22262d; --ink: #e3e3e3; --muted: #c4c7c5; --line: #333840;
+    --accent: #a8c7fa; --on-accent: #062e6f;
+    --green-c: #0f5223; --on-green-c: #c4eed0;
+    --yellow-c: #5c4300; --on-yellow-c: #ffdf99;
+    --lilac-c: #4a4458; --on-lilac-c: #e8def8;
+    --blue-c: #0842a0; --on-blue-c: #d3e3fd;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); }
+a { color: var(--accent); }
+button { font: 500 0.95rem var(--font); border: 0; border-radius: 999px; cursor: pointer; transition: border-radius 0.2s; }
+button:active { border-radius: 12px; }
+
+.page { max-width: 1000px; margin-inline: auto; padding: 24px 20px 48px; display: grid; gap: 28px; }
+.hero { display: grid; gap: 20px; padding-top: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 1.2rem var(--font); }
+.brand .home { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.brand .tag { color: var(--muted); font-weight: 500; }
+.lang { margin-left: auto; padding: 8px 16px; background: var(--surface-2); color: var(--ink); }
+h1 { margin: 0; font: 700 clamp(2rem, 5vw, 3.2rem)/1.1 var(--font); font-stretch: 110%; letter-spacing: -0.02em; }
+.lede { margin: 0; max-width: 46rem; color: var(--muted); font-size: 1.2rem; }
+
+.install { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 20px;
+  background: var(--surface); box-shadow: var(--shadow); }
+.install code { flex: 1; min-width: 0; font: 500 0.9rem var(--mono); overflow-wrap: anywhere; }
+.install .prompt { color: var(--muted); user-select: none; }
+.install button { flex: none; min-height: 40px; padding: 8px 18px; background: var(--accent); color: var(--on-accent); }
+.install.small { background: var(--surface-2); box-shadow: none; }
+.install.small code { font-size: 0.8rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 40px; padding: 8px 20px; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.chips button[aria-pressed="true"] { background: var(--blue-c); color: var(--on-blue-c); box-shadow: none; }
+
+.list { display: grid; gap: 16px; }
+.card { display: grid; gap: 16px; padding: 24px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.card header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.card h2 { margin: 0 6px 0 0; font: 650 1.45rem var(--font); }
+.card time { margin-left: auto; color: var(--muted); font-size: 0.95rem; }
+.pill { padding: 2px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.pill.release { background: var(--green-c); color: var(--on-green-c); }
+.pill.beta { background: var(--lilac-c); color: var(--on-lilac-c); }
+.pill.alpha { background: var(--yellow-c); color: var(--on-yellow-c); }
+.pill.newest { background: var(--blue-c); color: var(--on-blue-c); }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.file { display: grid; gap: 2px; padding: 14px 18px; border-radius: 20px; background: var(--surface-2); color: var(--ink);
+  text-decoration: none; transition: border-radius 0.2s; }
+.file:hover { border-radius: 12px; }
+.file span { color: var(--muted); font-size: 0.9rem; }
+.hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.notes { justify-self: start; font-weight: 500; }
+.empty { margin: 0; padding: 32px; text-align: center; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 600px) {
+  .card time { margin-left: 0; width: 100%; }
+  .install { flex-wrap: wrap; }
+}

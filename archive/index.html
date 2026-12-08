@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HypeDE Archive</title>
+<meta name="description" content="Every HypeDE and HypeOS version: releases, betas and alphas, with ISO images, packages and checksums.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="archive.css">
+<script type="module" src="archive.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="brand">
+      <a class="home" href="https://hypede.xyz/"><img src="logo.svg" alt="" width="36" height="36">HypeDE</a>
+      <span class="tag" data-t="archive">Archive</span>
+      <button type="button" class="lang" id="lang"></button>
+    </div>
+    <h1 data-t="title">Every HypeDE and HypeOS version</h1>
+    <p class="lede" data-t="lede">Releases, betas and alphas. Take the HypeOS image for a fresh install, or switch an installed HypeDE to any version with one command.</p>
+    <div class="install">
+      <code><span class="prompt">$ </span><span id="cmd">curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/update.sh | bash</span></code>
+      <button type="button" data-copy="cmd" data-t="copy">Copy</button>
+    </div>
+  </header>
+
+  <nav class="chips" id="chips">
+    <button type="button" data-ch="all" aria-pressed="true" data-t="all">All</button>
+    <button type="button" data-ch="release" aria-pressed="false" data-t="release">Release</button>
+    <button type="button" data-ch="beta" aria-pressed="false" data-t="beta">Beta</button>
+    <button type="button" data-ch="alpha" aria-pressed="false" data-t="alpha">Alpha</button>
+  </nav>
+
+  <section class="list" id="list" aria-live="polite"><p class="empty" data-t="loading">Loading…</p></section>
+
+  <footer class="foot">
+    <span data-t="foot">Files are served from GitHub Releases. Check them against SHA256SUMS before installing.</span>
+    <a href="https://github.com/hypede/alpha-hypede/releases">GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
