@@ -6,8 +6,8 @@ title: For developers
 ## Build from source
 
 ```
-git clone https://github.com/hypede/hypede
-cd hypede
+git clone https://github.com/hypede/alpha-hypede
+cd alpha-hypede
 make && sudo make install
 ```
 
@@ -46,5 +46,5 @@ python3 -m unittest discover -s apps/theme/tests -t apps/theme
 
 ## Contributing
 
-Pull requests and issues are welcome on [GitHub](https://github.com/hypede/hypede). Themes go through
+Pull requests and issues are welcome on [GitHub](https://github.com/hypede/alpha-hypede). Themes go through
 the [theme store](themes.html#publishing-your-theme), not pull requests.

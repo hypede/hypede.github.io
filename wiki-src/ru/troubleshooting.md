@@ -44,4 +44,4 @@ DCONF_PROFILE=hypede dconf reset -f /
 journalctl --user -b | grep -i -E "hypede|gnome-shell"
 ```
 
-Приложите нужные строки, когда [сообщаете о проблеме](https://github.com/hypede/hypede/issues).
+Приложите нужные строки, когда [сообщаете о проблеме](https://github.com/hypede/alpha-hypede/issues).

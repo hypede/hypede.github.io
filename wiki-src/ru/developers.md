@@ -6,8 +6,8 @@ title: Разработчикам
 ## Сборка из исходников
 
 ```
-git clone https://github.com/hypede/hypede
-cd hypede
+git clone https://github.com/hypede/alpha-hypede
+cd alpha-hypede
 make && sudo make install
 ```
 
@@ -46,5 +46,5 @@ python3 -m unittest discover -s apps/theme/tests -t apps/theme
 
 ## Участие
 
-Запросы на слияние и сообщения об ошибках — на [GitHub](https://github.com/hypede/hypede). Темы
+Запросы на слияние и сообщения об ошибках — на [GitHub](https://github.com/hypede/alpha-hypede). Темы
 публикуются через [магазин тем](themes.html#как-опубликовать-свою-тему), а не через запросы на слияние.

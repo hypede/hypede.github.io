@@ -44,4 +44,4 @@ The store loads from GitHub. Without a connection Settings shows the last list i
 journalctl --user -b | grep -i -E "hypede|gnome-shell"
 ```
 
-Attach the relevant lines when you [report a problem](https://github.com/hypede/hypede/issues).
+Attach the relevant lines when you [report a problem](https://github.com/hypede/alpha-hypede/issues).
