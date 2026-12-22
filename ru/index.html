@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=d3f7f42a40">
+<link rel="stylesheet" href="../assets/site.css?v=18b508fcbc">
 <script type="module" src="../assets/site.js?v=98f7d6e0cd"></script>
 </head>
 <body>
@@ -34,7 +34,7 @@
       столе, режимы фокуса и <strong>магазин тем</strong> на GitHub.
     </p>
     <div class="install">
-      <code><span class="prompt">$ </span><span id="cmd-hero">git clone https://github.com/hypede/alpha-hypede &amp;&amp; cd alpha-hypede/packaging &amp;&amp; makepkg -si</span></code>
+      <code><span class="prompt">$ </span><span id="cmd-hero">curl -fsSL https://hypede.xyz/install.sh | bash</span></code>
       <button type="button" data-copy="cmd-hero" data-done="Скопировано" data-select="Выделено — нажмите Ctrl+C">Копировать</button>
     </div>
     <div class="actions">
@@ -64,7 +64,7 @@
     <li class="flower"><span class="shape flower" aria-hidden="true"></span><b>0<small></small></b><span>изменённых пакетов GNOME</span></li>
   </ul>
 
-  <section id="alpha" data-launcher="Бета 1.0.2">
+  <section id="beta" data-launcher="Бета 1.0.2">
     <div class="section-head">
       <span class="eyebrow">Бета · 1.0.2</span>
       <h2>Надёжнее, спокойнее и дружит с iPhone.</h2>
@@ -81,34 +81,24 @@
     </ul>
     <div class="gallery rail">
       <figure class="screen">
-        <img src="../assets/img/beta-connect-ru.webp?v=283691dc0a" width="1280" height="720" loading="lazy"
+        <img src="../assets/img/beta-connect-ru.webp?v=25a375a1f0" width="1280" height="720" loading="lazy"
              alt="Окно Hype Connect: LocalSend и AirPlay по Wi-Fi, iPhone и iPad по Wi-Fi и USB, сопряжённые устройства Bluetooth">
         <figcaption>Hype Connect: файлы через LocalSend, повтор экрана по AirPlay, iPhone и iPad по USB и Wi-Fi, сопряжение по Bluetooth.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="../assets/img/alpha-lock.webp?v=a960abfb37" width="1280" height="720" loading="lazy"
-             alt="Экран блокировки: фото и имя на размытых обоях, ниже поле пароля и кнопка входа">
-        <figcaption>Экран блокировки как в ChromeOS: фото, имя и сразу поле пароля. Время и выключение — на полке.</figcaption>
+        <img src="../assets/img/beta-search-ru.webp?v=d14bdcaa7d" width="1280" height="720" loading="lazy"
+             alt="«Настройки»: в поиске набрано «j,jb», под строкой — список найденных настроек обоев">
+        <figcaption>Поиск в «Настройках» понимает опечатки и неверную раскладку: «j,jb» находит обои.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="../assets/img/alpha-launcher.webp?v=65a20e1738" width="1280" height="720" loading="lazy"
-             alt="Лаунчер над полкой: поиск, файлы, с которыми вы работали, ряд недавних программ и сетка программ">
-        <figcaption>Лаунчер: недавние программы над сеткой и файлы, с которыми вы работали. Открывается за 150 мс.</figcaption>
+        <img src="../assets/img/beta-quick-ru.webp?v=70f6c8c547" width="1280" height="720" loading="lazy"
+             alt="Быстрые настройки над треем: плитка Hype Connect рядом с тёмным стилем, «Не беспокоить», планшетом, фокусом и снимком экрана">
+        <figcaption>Быстрые настройки: у Hype Connect своя плитка, а меню при закрытии уменьшается обратно в трей.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="../assets/img/alpha-quick-settings.webp?v=eb6f0fb790" width="1280" height="720" loading="lazy"
-             alt="Быстрые настройки с включённым «Не беспокоить»: плитки сверху, внизу кнопка питания и «Настройки»">
-        <figcaption>Быстрые настройки: сначала плитки, внизу питание и «Настройки». Включённые плитки — цвета акцента.</figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="../assets/img/alpha-snap.webp?v=53af9b9ca6" width="1280" height="720" loading="lazy"
-             alt="Окно «Файлов» с меню раскладки под кнопкой «развернуть»: две раскладки, «Весь экран» и «Плавающее»">
-        <figcaption>Задержите указатель на «развернуть»: половина, две трети, весь экран или плавающее окно.</figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="../assets/img/alpha-avatar-ru.webp?v=fd06472669" width="1280" height="720" loading="lazy"
-             alt="«Настройки», «Персонализация»: фото и имя вверху и сетка из 20 картинок на выбор">
-        <figcaption>«Настройки»: «Персонализация» начинается с фото и имени, как на Chromebook.</figcaption>
+        <img src="../assets/img/beta-left-ru.webp?v=1928f356cb" width="1280" height="720" loading="lazy"
+             alt="Полка у левого края, рядом открыт лаунчер">
+        <figcaption>Поставьте полку к любому краю: её меню остаются на экране.</figcaption>
       </figure>
     </div>
   </section>
@@ -391,15 +381,14 @@ apps/files/                  «Файлы»: Python, GTK 4, libadwaita</code></p
     <div class="section-head">
       <span class="eyebrow">Установка</span>
       <h2>Arch Linux и CachyOS</h2>
-      <p>Нужен GNOME Shell 48–51. Число заданий сборки подбирается по свободной памяти; задать
-        вручную: <code>JOBS=2 makepkg -si</code>.</p>
+      <p>Одна команда для Arch Linux, CachyOS и Arch Linux ARM с GNOME Shell 48–51.</p>
     </div>
     <div class="steps">
       <div class="step"><div>
-        <h3>Соберите и установите пакет</h3>
-        <pre class="code"><code id="cmd-build">git clone https://github.com/hypede/alpha-hypede
-cd alpha-hypede/packaging
-makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>
+        <h3>Запустите установщик</h3>
+        <p><a href="../install.sh">Скрипт</a> добавит репозиторий HypeDE в <code>/etc/pacman.conf</code> (прежний файл останется
+          рядом), обновит систему и поставит пакет. Перед установкой pacman покажет весь список и спросит подтверждение.</p>
+        <pre class="code"><code id="cmd-script">curl -fsSL https://hypede.xyz/install.sh | bash</code><button type="button" data-copy="cmd-script" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>
       </div></div>
       <div class="step"><div>
         <h3>Добавьте нужные модули KDE</h3>
@@ -413,16 +402,24 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Ско�
           <code>/usr/share/wayland-sessions</code>.</p>
       </div></div>
     </div>
-    <p>Другие дистрибутивы: <code>make &amp;&amp; sudo make install</code>, зависимости — в
-      <a href="https://github.com/hypede/hypede/blob/main/README.ru.md">README</a>.
-      Нужна только полка в обычном GNOME? <code>make install-user</code>.</p>
+    <div class="build">
+      <h3>Собрать самому</h3>
+      <p>Сначала обновите систему (<code>sudo pacman -Syu</code>), иначе pacman может искать пакеты, которых на зеркалах уже нет.
+        Число заданий сборки подбирается по свободной памяти; задать вручную: <code>JOBS=2 makepkg -si</code>.</p>
+      <pre class="code"><code id="cmd-build">git clone https://github.com/hypede/hypede
+cd hypede/packaging
+makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>
+      <p>Другие дистрибутивы: <code>make &amp;&amp; sudo make install</code>, зависимости перечислены в
+        <a href="https://github.com/hypede/hypede/blob/main/packaging/PKGBUILD">PKGBUILD</a>.
+        Нужна только полка в обычном GNOME? <code>make install-user</code>.</p>
+    </div>
   </section>
 
   <section id="authors" data-launcher="Авторы">
     <div class="section-head">
       <span class="eyebrow">Авторы</span>
       <h2>Кто делает HypeDE.</h2>
-      <p>HypeDE делают двое: человек, который его придумал, и ИИ, который помогает писать код.</p>
+      <p>HypeDE делают трое: человек, который его придумал, и два ИИ, которые помогают писать код.</p>
     </div>
     <div class="authors">
       <article class="author">
@@ -434,6 +431,11 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Ско�
         <span class="avatar clover green" aria-hidden="true">C</span>
         <div><h3>Claude</h3><p>ИИ от Anthropic</p></div>
         <ul class="chips"><li>Код</li><li>Ассеты</li><li>Тесты</li></ul>
+      </article>
+      <article class="author">
+        <span class="avatar flower lilac" aria-hidden="true">C</span>
+        <div><h3>Codex</h3><p>ИИ от OpenAI</p></div>
+        <ul class="chips"><li>Код</li></ul>
       </article>
     </div>
   </section>
@@ -483,7 +485,7 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Ско�
 <nav class="shelf" aria-label="Сайт">
   <button class="ring" type="button" aria-label="Лаунчер" aria-expanded="false" aria-controls="launcher"></button>
   <div class="shelf-apps">
-    <a href="#alpha" aria-label="Бета 1.0.2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg><span>Бета</span></a>
+    <a href="#beta" aria-label="Бета 1.0.2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg><span>Бета</span></a>
     <a href="#parts" aria-label="Что внутри"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Внутри</span></a>
     <a href="#everyday" aria-label="На каждый день"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg><span>Каждый день</span></a>
     <a href="#themes" aria-label="Темы"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><span>Темы</span></a>

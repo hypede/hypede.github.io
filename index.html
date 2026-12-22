@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=d3f7f42a40">
+<link rel="stylesheet" href="assets/site.css?v=18b508fcbc">
 <script type="module" src="assets/site.js?v=98f7d6e0cd"></script>
 </head>
 <body>
@@ -34,7 +34,7 @@
       focus modes and a <strong>theme store</strong> on GitHub.
     </p>
     <div class="install">
-      <code><span class="prompt">$ </span><span id="cmd-hero">git clone https://github.com/hypede/alpha-hypede &amp;&amp; cd alpha-hypede/packaging &amp;&amp; makepkg -si</span></code>
+      <code><span class="prompt">$ </span><span id="cmd-hero">curl -fsSL https://hypede.xyz/install.sh | bash</span></code>
       <button type="button" data-copy="cmd-hero" data-done="Copied" data-select="Selected — press Ctrl+C">Copy</button>
     </div>
     <div class="actions">
@@ -64,7 +64,7 @@
     <li class="flower"><span class="shape flower" aria-hidden="true"></span><b>0<small></small></b><span>GNOME packages patched</span></li>
   </ul>
 
-  <section id="alpha" data-launcher="Beta 1.0.2">
+  <section id="beta" data-launcher="Beta 1.0.2">
     <div class="section-head">
       <span class="eyebrow">Beta · 1.0.2</span>
       <h2>Steadier, calmer, and it talks to your iPhone.</h2>
@@ -86,29 +86,19 @@
         <figcaption>Hype Connect: files over LocalSend, AirPlay mirroring, iPhone and iPad over USB and Wi-Fi, Bluetooth pairing.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="assets/img/alpha-lock.webp?v=a960abfb37" width="1280" height="720" loading="lazy"
-             alt="Lock screen: your picture and name over the blurred wallpaper, with a password field and a submit button below them">
-        <figcaption>Lock screen like ChromeOS: picture, name and the password field at once. Time and power stay on the shelf.</figcaption>
+        <img src="assets/img/beta-search.webp?v=d9fb0586d1" width="1280" height="720" loading="lazy"
+             alt="Settings with “wallpapr” typed in the search field and a list of matching wallpaper settings under it">
+        <figcaption>Settings search forgives typos: “wallpapr” still finds the wallpaper, and so does a word typed in the wrong keyboard layout.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="assets/img/alpha-launcher.webp?v=65a20e1738" width="1280" height="720" loading="lazy"
-             alt="Launcher open above the shelf: search, files to continue with, a row of recent apps and the app grid">
-        <figcaption>Launcher: recent apps above the grid, files to continue with. Opens in 150 ms.</figcaption>
+        <img src="assets/img/beta-quick.webp?v=eb6a8fd43b" width="1280" height="720" loading="lazy"
+             alt="Quick settings open above the status tray, with a Hype Connect tile next to Dark Style, Do Not Disturb, Tablet, Focus and Screen capture">
+        <figcaption>Quick settings: Hype Connect has its own tile, and the menu shrinks back into the tray when it closes.</figcaption>
       </figure>
       <figure class="screen">
-        <img src="assets/img/alpha-quick-settings.webp?v=eb6f0fb790" width="1280" height="720" loading="lazy"
-             alt="Quick settings with Do Not Disturb on: tiles on top, the power button and Settings in the bottom row">
-        <figcaption>Quick settings: tiles first, power and Settings at the bottom. Tiles that are on use the accent.</figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="assets/img/alpha-snap.webp?v=53af9b9ca6" width="1280" height="720" loading="lazy"
-             alt="Files window with the Window layout menu under its maximise button: two split layouts, Full screen and Float">
-        <figcaption>Hold the pointer on maximise: half, two thirds, full screen or float.</figcaption>
-      </figure>
-      <figure class="screen">
-        <img src="assets/img/alpha-avatar.webp?v=f588a7b4ff" width="1280" height="720" loading="lazy"
-             alt="Settings, Personalization: picture and name at the top, with a grid of 20 pictures to choose from">
-        <figcaption>Settings: Personalization starts with your picture and name, as on a Chromebook.</figcaption>
+        <img src="assets/img/beta-left.webp?v=ea6083811e" width="1280" height="720" loading="lazy"
+             alt="The shelf on the left edge with the launcher open next to it">
+        <figcaption>Move the shelf to any edge: its menus stay on the screen.</figcaption>
       </figure>
     </div>
   </section>
@@ -390,15 +380,14 @@ apps/files/                  Files: Python, GTK 4, libadwaita</code></pre>
     <div class="section-head">
       <span class="eyebrow">Install</span>
       <h2>Arch Linux and CachyOS</h2>
-      <p>Needs GNOME Shell 48–51. The build limits compile jobs to your free memory; force a value
-        with <code>JOBS=2 makepkg -si</code>.</p>
+      <p>One command for Arch Linux, CachyOS and Arch Linux ARM with GNOME Shell 48–51.</p>
     </div>
     <div class="steps">
       <div class="step"><div>
-        <h3>Build and install the package</h3>
-        <pre class="code"><code id="cmd-build">git clone https://github.com/hypede/alpha-hypede
-cd alpha-hypede/packaging
-makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Copied" data-select="Selected">Copy</button></pre>
+        <h3>Run the installer</h3>
+        <p><a href="install.sh">The script</a> adds the HypeDE repository to <code>/etc/pacman.conf</code> (the old file stays
+          next to it), updates the system and installs the package. pacman shows the full list and asks before installing.</p>
+        <pre class="code"><code id="cmd-script">curl -fsSL https://hypede.xyz/install.sh | bash</code><button type="button" data-copy="cmd-script" data-done="Copied" data-select="Selected">Copy</button></pre>
       </div></div>
       <div class="step"><div>
         <h3>Add the KDE modules you want</h3>
@@ -412,16 +401,24 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Copied"
           <code>/usr/share/wayland-sessions</code>.</p>
       </div></div>
     </div>
-    <p>Other distributions: <code>make &amp;&amp; sudo make install</code>, see the
-      <a href="https://github.com/hypede/hypede#other-distributions">README</a> for dependencies.
-      Only want the shelf in regular GNOME? <code>make install-user</code>.</p>
+    <div class="build">
+      <h3>Build it yourself</h3>
+      <p>Update the system first (<code>sudo pacman -Syu</code>), or pacman may look for packages the mirrors no longer have.
+        The build limits compile jobs to your free memory; force a value with <code>JOBS=2 makepkg -si</code>.</p>
+      <pre class="code"><code id="cmd-build">git clone https://github.com/hypede/hypede
+cd hypede/packaging
+makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Copied" data-select="Selected">Copy</button></pre>
+      <p>Other distributions: <code>make &amp;&amp; sudo make install</code>, the dependencies are listed in the
+        <a href="https://github.com/hypede/hypede/blob/main/packaging/PKGBUILD">PKGBUILD</a>.
+        Only want the shelf in regular GNOME? <code>make install-user</code>.</p>
+    </div>
   </section>
 
   <section id="authors" data-launcher="Authors">
     <div class="section-head">
       <span class="eyebrow">Authors</span>
       <h2>Who makes HypeDE.</h2>
-      <p>HypeDE is made by two: the person who came up with it and an AI that helps write the code.</p>
+      <p>HypeDE is made by three: the person who came up with it and two AIs that help write the code.</p>
     </div>
     <div class="authors">
       <article class="author">
@@ -433,6 +430,11 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Copied"
         <span class="avatar clover green" aria-hidden="true">C</span>
         <div><h3>Claude</h3><p>AI by Anthropic</p></div>
         <ul class="chips"><li>Code</li><li>Assets</li><li>Test</li></ul>
+      </article>
+      <article class="author">
+        <span class="avatar flower lilac" aria-hidden="true">C</span>
+        <div><h3>Codex</h3><p>AI by OpenAI</p></div>
+        <ul class="chips"><li>Code</li></ul>
       </article>
     </div>
   </section>
@@ -482,7 +484,7 @@ makepkg -si</code><button type="button" data-copy="cmd-build" data-done="Copied"
 <nav class="shelf" aria-label="Site">
   <button class="ring" type="button" aria-label="Launcher" aria-expanded="false" aria-controls="launcher"></button>
   <div class="shelf-apps">
-    <a href="#alpha" aria-label="Beta 1.0.2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg><span>Beta</span></a>
+    <a href="#beta" aria-label="Beta 1.0.2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg><span>Beta</span></a>
     <a href="#parts" aria-label="What's inside"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Inside</span></a>
     <a href="#everyday" aria-label="Everyday"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg><span>Everyday</span></a>
     <a href="#themes" aria-label="Themes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><span>Themes</span></a>
