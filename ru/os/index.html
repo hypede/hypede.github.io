@@ -136,7 +136,7 @@
       <article><span class="stack">A12 и новее, от 3 ГБ памяти</span><h3>Touch Lite для iPhone и iPad</h3><p>Облегчённая сборка для UTM с JIT: 2 ядра, 1,5 ГБ памяти, HypeDE в лёгком режиме без размытия и анимаций.</p><a class="button" href="https://github.com/hypede/alpha-hypede/releases/tag/touch-latest">HypeDE-Touch-Lite-aarch64.utm.zip</a></article>
     </div>
     <p class="note">В живом сеансе пользователь <strong>hypede</strong>, пароль <strong>hypede</strong>. В сборках для Mac и iPad смените его первым делом: <code>passwd</code>.</p>
-    <p class="note">Уже стоит Arch или CachyOS? ISO не нужен. Добавьте репозиторий альфы над <code>[core]</code> в <code>/etc/pacman.conf</code>, выполните <code>sudo pacman -Syu hypede-git</code> и выберите HypeDE на экране входа.</p>
+    <p class="note">Уже стоит Arch или CachyOS? ISO не нужен. Добавьте репозиторий альфы в конец <code>/etc/pacman.conf</code>, выполните <code>sudo pacman -Syu hypede-git</code> и выберите HypeDE на экране входа.</p>
     <pre class="code"><code id="cmd-repo">[hypede]
 SigLevel = Optional TrustAll
 Server = https://github.com/hypede/alpha-hypede/releases/download/repo-$arch</code><button type="button" data-copy="cmd-repo" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>

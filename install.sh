@@ -19,10 +19,8 @@ if grep -q '^\[hypede\]' "$CONF"; then
 else
     say "Adding the HypeDE repository to $CONF (backup: $CONF.hypede-backup)."
     "${SUDO[@]}" cp "$CONF" "$CONF.hypede-backup"
-    # The repository goes above the first one, so its packages win over others.
-    awk -v repo="$REPO" '!done && /^\[/ && !/^\[options\]/ { print repo "\n"; done = 1 } { print }
-        END { if (!done) print "\n" repo }' "$CONF" | "${SUDO[@]}" tee "$CONF.new" >/dev/null
-    "${SUDO[@]}" mv "$CONF.new" "$CONF"
+    # The repository goes last, so it can't replace packages of the system.
+    printf '\n%s\n' "$REPO" | "${SUDO[@]}" tee -a "$CONF" >/dev/null
 fi
 
 say "Updating the system and installing HypeDE."
