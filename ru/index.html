@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=18b508fcbc">
+<link rel="stylesheet" href="../assets/site.css?v=7d9d511d4c">
 <script type="module" src="../assets/site.js?v=98f7d6e0cd"></script>
 </head>
 <body>
@@ -386,8 +386,10 @@ apps/files/                  «Файлы»: Python, GTK 4, libadwaita</code></p
     <div class="steps">
       <div class="step"><div>
         <h3>Запустите установщик</h3>
-        <p><a href="../install.sh">Скрипт</a> добавит репозиторий HypeDE в <code>/etc/pacman.conf</code> (прежний файл останется
-          рядом), обновит систему и поставит пакет. Перед установкой pacman покажет весь список и спросит подтверждение.</p>
+        <p><a href="../install.sh">Скрипт</a> откроет меню: релиз, бета, альфа или старая версия. Он добавит репозиторий HypeDE
+          в <code>/etc/pacman.conf</code> (прежний файл останется рядом) и обновит систему. Перед установкой pacman покажет весь
+          список и спросит подтверждение.</p>
+        <p>Та же команда потом обновит HypeDE, вернёт старую версию или удалит его.</p>
         <pre class="code"><code id="cmd-script">curl -fsSL https://hypede.xyz/install.sh | bash</code><button type="button" data-copy="cmd-script" data-done="Скопировано" data-select="Выделено">Копировать</button></pre>
       </div></div>
       <div class="step"><div>

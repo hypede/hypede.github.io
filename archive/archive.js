@@ -1,24 +1,24 @@
 const REPO = "hypede/alpha-hypede";
-const UPDATE = "curl -fsSL https://raw.githubusercontent.com/hypede/alpha-hypede/main/update.sh | bash -s --";
+const INSTALL = "curl -fsSL https://hypede.xyz/install.sh | bash -s --";
 const TAG = /^v(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta))?$/;
 
 const STRINGS = {
   en: {
     archive: "Archive", title: "Every HypeDE and HypeOS version",
-    lede: "Releases, betas and alphas. Take the HypeOS image for a fresh install, or switch an installed HypeDE to any version with one command.",
+    lede: "Releases, betas and alphas. Take the HypeOS image for a fresh install. On Arch Linux, one command installs any HypeDE version or switches to it.",
     copy: "Copy", copied: "Copied", all: "All", release: "Release", beta: "Beta", alpha: "Alpha",
     loading: "Loading…", none: "No versions in this channel yet.", failed: "Could not load the list of versions.",
     newest: "Newest", iso: "HypeOS image", pkg: "HypeDE package", sums: "SHA256SUMS", check: "Checksums", notes: "Release notes",
-    switch: "Switch an installed HypeDE to this version",
+    switch: "Install this version or switch to it",
     foot: "Files are served from GitHub Releases. Check them against SHA256SUMS before installing.", other: "Русский",
   },
   ru: {
     archive: "Архив", title: "Все версии HypeDE и HypeOS",
-    lede: "Релизы, беты и альфы. Образ HypeOS — для чистой установки, а уже установленный HypeDE можно переключить на любую версию одной командой.",
+    lede: "Релизы, беты и альфы. Образ HypeOS — для чистой установки. На Arch Linux любую версию HypeDE поставит одна команда, она же переключит на другую.",
     copy: "Копировать", copied: "Скопировано", all: "Все", release: "Релиз", beta: "Бета", alpha: "Альфа",
     loading: "Загрузка…", none: "В этом канале пока нет версий.", failed: "Не удалось загрузить список версий.",
     newest: "Новейшая", iso: "Образ HypeOS", pkg: "Пакет HypeDE", sums: "SHA256SUMS", check: "Контрольные суммы", notes: "Что нового",
-    switch: "Переключить установленный HypeDE на эту версию",
+    switch: "Поставить эту версию или перейти на неё",
     foot: "Файлы раздаёт GitHub Releases. Перед установкой сверьте их с SHA256SUMS.", other: "English",
   },
 };
@@ -47,7 +47,7 @@ const cmp = (x, y) => y.key.reduce((d, n, i) => d || n - x.key[i], 0);
 function card(r, newest) {
   const link = (a, label) => a && el("a", { className: "file", href: a.browser_download_url },
     el("strong", { textContent: label }), el("span", { textContent: a.size > 1e3 ? size(a.size) : t("check") }));
-  const cmd = `${UPDATE} --version ${r.v}`;
+  const cmd = `${INSTALL} --version ${r.v}${r.ch === "release" ? "" : `-${r.ch}`}`;
   const code = el("code", { textContent: cmd });
   const copy = el("button", { type: "button", textContent: t("copy"), onclick: () => copyText(cmd, copy) });
   return el("article", { className: `card ${r.ch}` },

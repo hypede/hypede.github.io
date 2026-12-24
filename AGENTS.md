@@ -20,8 +20,8 @@
     (путь к любой копии репозитория HypeDE).
 - **Живая вики** — wiki.hypede.xyz из отдельного репозитория `hypede/wiki`:
   туда же GitHub Pages перенаправляет `hypede.xyz/wiki/`. Правьте её там.
-- **`install.sh`** — копия `install.sh` из `hypede/hypede`, отличается только
-  адрес в комментарии. Меняете один — обновите и другой.
+- **`install.sh`** — точная копия `install.sh` из `hypede/alpha-hypede`.
+  Меняете один — обновите и другой.
 - **Старая копия вики** (на сайте не показывается) — Markdown в `wiki-src/en` и `wiki-src/ru`. Сборка:
   `pip install markdown`, затем `python3 tools/build-wiki.py`. Скрипт
   заодно проставляет версии `?v=` файлам сайта и демо, чтобы браузер не

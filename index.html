@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=18b508fcbc">
+<link rel="stylesheet" href="assets/site.css?v=7d9d511d4c">
 <script type="module" src="assets/site.js?v=98f7d6e0cd"></script>
 </head>
 <body>
@@ -385,8 +385,10 @@ apps/files/                  Files: Python, GTK 4, libadwaita</code></pre>
     <div class="steps">
       <div class="step"><div>
         <h3>Run the installer</h3>
-        <p><a href="install.sh">The script</a> adds the HypeDE repository to <code>/etc/pacman.conf</code> (the old file stays
-          next to it), updates the system and installs the package. pacman shows the full list and asks before installing.</p>
+        <p><a href="install.sh">The script</a> opens a menu: the release, a beta, an alpha or an older version. It adds the HypeDE
+          repository to <code>/etc/pacman.conf</code> (the old file stays next to it) and updates the system. pacman shows the full
+          list and asks before installing.</p>
+        <p>Run the same command later to update HypeDE, go back to an older version or remove it.</p>
         <pre class="code"><code id="cmd-script">curl -fsSL https://hypede.xyz/install.sh | bash</code><button type="button" data-copy="cmd-script" data-done="Copied" data-select="Selected">Copy</button></pre>
       </div></div>
       <div class="step"><div>

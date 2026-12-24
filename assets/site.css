@@ -335,6 +335,8 @@ footer { color: var(--muted); font-size: 0.92rem; display: flex; gap: 12px 24px;
   .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code button { position: static; display: flex; margin: 12px 0 0 auto; }
   .hero { padding-top: 28px; }
   .badges { grid-template-columns: minmax(0, 1fr); }
   .part, .part:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
